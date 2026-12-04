@@ -1,13 +1,25 @@
 /* GET Travel page */
 
-// Load the trip information from the JSON file
-const trips = require('../../data/trips.json');
+const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-const travel = (req, res) => {
-    res.render('travel', {
-        title: 'Travlr Getaways',
-        trips: trips
-    });
+const travel = async (req, res, next) => {
+    try {
+        const response = await fetch(tripsEndpoint);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const trips = await response.json();
+
+        res.render('travel', {
+            title: 'Travlr Getaways',
+            trips: trips
+        });
+    } catch (err) {
+        console.error('Error retrieving trips:', err);
+        next(err);
+    }
 };
 
 module.exports = {
