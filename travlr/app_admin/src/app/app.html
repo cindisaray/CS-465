@@ -4,9 +4,21 @@
       Travlr Getaways Admin
     </a>
 
-    <button class="btn btn-success" routerLink="/add-trip">
-      Add Trip
-    </button>
+    <div>
+      @if (isLoggedIn()) {
+        <button class="btn btn-success me-2" routerLink="/add-trip">
+          Add Trip
+        </button>
+
+        <button class="btn btn-outline-light" (click)="logout()">
+          Logout
+        </button>
+      } @else {
+        <button class="btn btn-outline-light" routerLink="/login">
+          Login
+        </button>
+      }
+    </div>
   </div>
 </nav>
 
